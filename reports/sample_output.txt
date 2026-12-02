@@ -1,0 +1,19 @@
+
+====SYSTEM MONITOR ===
+CPU usuage:0.0%
+Memory usage:7.3%
+Disk usage:0.2%
+
+====== TOP 5 MEMORY-CONSUMING PROCESS =======
+PID : 323|Name:unattended-upgr|Memory:0.41%
+PID : 184|Name:networkd-dispat|Memory:0.37%
+PID : 5669|Name:systemd-journald|Memory:0.19%
+PID : 1|Name:systemd|Memory:0.18%
+PID : 12026|Name:python|Memory:0.18%
+
+===== TOP 5 CPU-CONSUMING PROCESSES =====
+PID: 1|Name:systemd| CPU:0.000000%
+PID: 2|Name:init-systemd(Ub| CPU:0.000000%
+PID: 3|Name:init-watcher| CPU:0.000000%
+PID: 9|Name:init| CPU:0.000000%
+PID: 139|Name:chronyd-starter| CPU:0.000000%
