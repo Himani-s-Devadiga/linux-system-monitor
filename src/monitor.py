@@ -1,6 +1,7 @@
 import os
 import psutil
 import logging
+import time
 
 os.makedirs("logs", exist_ok=True)
 
@@ -88,9 +89,18 @@ def get_top_processes():
      print("\n===== TOP 5 CPU-CONSUMING PROCESSES =====")
 
      for pid,name,cpu in cpu_processes[:5]:
-          print(f"PID: {pid}|Name:{name}| CPU:{cpu:2f}%")
+          print(f"PID: {pid}|Name:{name}| CPU:{cpu:.2f}%")
 
 if __name__ == "__main__":
-    metrics = get_system_metrics()
-    check_thresholds(metrics)
-    get_top_processes()
+    try:
+        while True:
+            metrics = get_system_metrics()
+            check_thresholds(metrics)
+            get_top_processes()
+
+            print("\nNext monitoring cycle in 5 seconds...")
+            time.sleep(5)
+
+    except KeyboardInterrupt:
+        print("\nSystem monitoring stopped by user.")
+        logging.info("System monitoring stopped by user.")
