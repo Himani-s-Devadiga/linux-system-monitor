@@ -110,3 +110,38 @@ git status
 ```
 
 **Final verified test result: 16 passed.**
+
+---
+
+## ✅ Stage 6 Deliverables
+
+- Unit test suite created using Python's `unittest` framework
+- Pytest installed and added to project dependencies
+- Automated tests implemented for system metrics
+- CPU, memory, and disk metric validation tested
+- Threshold alert conditions tested
+- Boundary conditions tested
+- Process termination and access-denied scenarios tested
+- Mocking used to simulate process-related errors
+- Monitoring reliability improved through error handling
+- Pytest parameterization implemented
+- Python source and test files compiled successfully
+- All 16 automated tests passed
+- Testing improvements committed and pushed to GitHub
+
+---
+
+## 🎯 Stage 6 Skills Demonstrated
+
+- Software Testing
+- Unit Testing with `unittest`
+- Automated Testing with `pytest`
+- Test Case Design
+- Parameterized Testing
+- Mocking and `MagicMock`
+- Exception Handling
+- Boundary Value Testing
+- Error Simulation and Reliability Testing
+- Python Code Compilation
+- Debugging and Test Validation
+- Git Version Control
