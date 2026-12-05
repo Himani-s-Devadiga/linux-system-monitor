@@ -67,14 +67,20 @@ def get_top_processes():
      for process in psutil.process_iter(["pid","name"]):
          try:
               pid = process.info["pid"]
-              name=process.info["name"]
-              memory=process.memory_percent()
-              cpu=process.cpu_percent(interval=0.1)
+              name = process.info["name"]
+              memory = process.memory_percent()
+              cpu = process.cpu_percent(interval=None)
 
-              processes.append((pid,name,memory))
-              cpu_processes.append((pid,name,cpu))
-             
-         except (psutil.NoSuchProcess,psutil.AccessDenied):
+              processes.append((pid, name, memory))
+              cpu_processes.append((pid, name, cpu))
+
+         except (psutil.NoSuchProcess, psutil.AccessDenied):
+             continue
+
+         except Exception as error:
+             logging.exception(
+                 f"Unexpected error while monitoring process: {error}"
+             )
              continue
 
      processes.sort(key=lambda x:x[2],reverse=True)
