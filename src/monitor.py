@@ -1,5 +1,14 @@
-
+import os
 import psutil
+import logging
+
+os.makedirs("logs", exist_ok=True)
+
+logging.basicConfig(
+    filename="logs/system_monitor.log",
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s"
+)
 
 def get_system_metrics():
     """Collect CPU, memory and disk usage."""
@@ -13,6 +22,9 @@ def get_system_metrics():
     print(f"Memory usage: {memory_usage}%")
     print(f"Disk usage: {disk_usage}%")
 
+    logging.info(f"CPU Usage: {cpu_usage}%")
+    logging.info(f"Memory Usage: {memory_usage}%")
+    logging.info(f"Disk Usage: {disk_usage}%")
     return {
         "cpu": cpu_usage,
         "memory": memory_usage,
@@ -38,13 +50,15 @@ def check_thresholds(metrics):
 
         if value >= critical:
             print(f"CRITICAL: {metric.upper()} usage is {value}%")
+            logging.critical(f"{metric.upper()} usage is {value}%")
 
         elif value >= warning:
             print(f"WARNING: {metric.upper()} usage is {value}%")
+            logging.warning(f"{metric.upper()} usage is {value}%")
 
         else:
             print(f"NORMAL: {metric.upper()} usage is {value}%")
-
+            logging.info(f"{metric.upper()} usage is normal at {value}%")
 
 def get_top_processes():
      processes=[]
