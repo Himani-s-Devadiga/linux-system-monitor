@@ -1,0 +1,22 @@
+Stage 3: Threshold-Based System Alerts
+
+1. Edit the monitoring program
+nano src/monitor.py
+python -m py_compile src/monitor.py
+
+2. Test warning and critical alerts
+python -c "from src.monitor import check_thresholds; check_thresholds({'cpu': 85, 'memory': 97, 'disk': 92})"
+python -c "from src.monitor import check_thresholds; check_thresholds({'cpu': 96, 'memory': 85, 'disk': 99})"
+
+3. Test threshold boundary conditions
+python -c "from src.monitor import check_thresholds; check_thresholds({'cpu': 80, 'memory': 95, 'disk': 90})"
+
+4. Commit threshold-based alerts
+git status
+git add src/monitor.py
+git commit -m "Implement threshold-based system alerts"
+git push origin main
+
+5. Synchronize with GitHub when required
+git pull --rebase origin main
+git push origin main
