@@ -1,0 +1,73 @@
+## Stage 2: CPU, Memory, Disk and Process Monitoring
+
+### 1. Inspect and edit the monitoring program
+
+```bash
+cat src/monitor.py
+nano src/monitor.py
+cat -n src/monitor.py
+```
+
+### 2. Execute the monitoring program
+
+```bash
+python src/monitor.py
+```
+
+### 3. Validate Python syntax
+
+```bash
+python -m py_compile src/monitor.py
+```
+
+### 4. Generate sample monitoring output
+
+```bash
+python src/monitor.py > reports/sample_output.txt
+cat reports/sample_output.txt
+```
+
+### 5. Inspect project files
+
+```bash
+ls -R
+ls -la
+find src logs reports tests -type f
+```
+
+### 6. Commit sample output
+
+```bash
+git status
+git add reports/sample_output.txt
+git commit -m "Add sample system monitoring output"
+git push origin main
+```
+---
+
+## ✅ Stage 2 Deliverables
+
+- CPU usage monitoring implemented
+- Memory usage monitoring implemented
+- Disk usage monitoring implemented
+- Top 5 memory-consuming processes displayed
+- Top 5 CPU-consuming processes displayed
+- System metrics retrieved using `psutil`
+- Python monitoring script executed and validated
+- Sample monitoring output generated and saved
+- Sample output committed and pushed to GitHub
+
+---
+
+## 🎯 Stage 2 Skills Demonstrated
+
+- Python System Monitoring
+- `psutil` Library
+- CPU and Memory Monitoring
+- Disk Usage Analysis
+- Process Management and Inspection
+- Python File Handling
+- Output Redirection in Linux
+- Linux File System Commands
+- Python Syntax Validation
+- Git Version Control
