@@ -2,16 +2,48 @@
 import psutil
 
 def get_system_metrics():
-     """Collect CPU,memory and disk usage."""
+    """Collect CPU, memory and disk usage."""
 
-     cpu_usage=psutil.cpu_percent(interval=1)
-     memory_usage=psutil.virtual_memory().percent
-     disk_usage=psutil.disk_usage("/").percent
+    cpu_usage = psutil.cpu_percent(interval=1)
+    memory_usage = psutil.virtual_memory().percent
+    disk_usage = psutil.disk_usage("/").percent
 
-     print("\n====SYSTEM MONITOR ===")
-     print(f"CPU usuage:{cpu_usage}%")
-     print(f"Memory usage:{memory_usage}%")
-     print(f"Disk usage:{disk_usage}%")
+    print("\n==== SYSTEM MONITOR ====")
+    print(f"CPU usage: {cpu_usage}%")
+    print(f"Memory usage: {memory_usage}%")
+    print(f"Disk usage: {disk_usage}%")
+
+    return {
+        "cpu": cpu_usage,
+        "memory": memory_usage,
+        "disk": disk_usage
+    }
+
+
+def check_thresholds(metrics):
+    """Check system metrics and generate alerts."""
+
+    thresholds = {
+        "cpu": {"warning": 80, "critical": 95},
+        "memory": {"warning": 80, "critical": 95},
+        "disk": {"warning": 90, "critical": 98}
+    }
+
+    print("\n===== SYSTEM ALERTS =====")
+
+    for metric, value in metrics.items():
+
+        warning = thresholds[metric]["warning"]
+        critical = thresholds[metric]["critical"]
+
+        if value >= critical:
+            print(f"CRITICAL: {metric.upper()} usage is {value}%")
+
+        elif value >= warning:
+            print(f"WARNING: {metric.upper()} usage is {value}%")
+
+        else:
+            print(f"NORMAL: {metric.upper()} usage is {value}%")
 
 
 def get_top_processes():
@@ -44,7 +76,7 @@ def get_top_processes():
      for pid,name,cpu in cpu_processes[:5]:
           print(f"PID: {pid}|Name:{name}| CPU:{cpu:2f}%")
 
-if  __name__=="__main__":
-     get_system_metrics()
-     get_top_processes()
-
+if __name__ == "__main__":
+    metrics = get_system_metrics()
+    check_thresholds(metrics)
+    get_top_processes()
