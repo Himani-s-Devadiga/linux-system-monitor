@@ -1,0 +1,54 @@
+## Stage 7: Documentation and Project Completion
+
+### 1. Inspect the README
+
+```bash id="v8k2m4"
+cat README.md
+```
+
+### 2. Edit project documentation
+
+```bash id="q3n7x5"
+nano README.md
+```
+
+### 3. Test the Bash monitoring script
+
+```bash id="m6p1r9"
+./scripts/run_monitor.sh
+```
+
+Press `Ctrl + C` to stop the monitoring application safely.
+
+### 4. Synchronize the local repository with GitHub
+
+```bash id="t4w8c2"
+git pull origin main
+```
+
+### 5. Safely back up local README changes when required
+
+```bash id="j9f3k6"
+git status
+git stash push -m "Backup local README changes" -- README.md
+```
+
+### 6. Pull the latest documentation
+
+```bash id="x2d5v7"
+git pull origin main
+```
+
+### 7. Verify the repository
+
+```bash id="b7m4q1"
+git status
+```
+
+### 8. Run the final automated test suite
+
+```bash id="h5n8s3"
+python -m pytest -v
+```
+
+**Final verified result: 16 tests passed.**
