@@ -1,0 +1,126 @@
+## Stage 1: Linux Environment and Project Setup
+
+### 1. Inspect the Linux environment
+
+```bash
+whoami
+lsb_release -a
+uname -a
+```
+
+### 2. Update the package manager
+
+```bash
+sudo apt update
+sudo apt upgrade -y
+```
+
+### 3. Check installed tools
+
+```bash
+python3 --version
+git --version
+```
+
+### 4. Create the project directory
+
+```bash
+cd ~
+pwd
+mkdir linux-system-monitor
+cd linux-system-monitor
+```
+
+### 5. Create project folders
+
+```bash
+mkdir src logs reports tests
+ls -la
+```
+
+### 6. Install Python virtual environment support
+
+```bash
+sudo apt install python3-venv -y
+```
+
+### 7. Create and activate the virtual environment
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+which python
+```
+
+### 8. Install and inspect psutil
+
+```bash
+pip install psutil
+pip show psutil
+pip freeze
+```
+
+### 9. Create and inspect Python files
+
+```bash
+nano src/monitor.py
+python src/monitor.py
+cat -n src/monitor.py
+python -m py_compile src/monitor.py
+```
+
+### 10. Configure Git
+
+```bash
+git init
+git branch -m main
+nano .gitignore
+nano requirements.txt
+nano README.md
+```
+
+### 11. Stage and commit the initial project
+
+```bash
+git status
+git add .gitignore README.md requirements.txt src/
+git status
+git commit -m "Initial commit: Add Linux system monitoring tool"
+```
+
+### 12. Connect the GitHub repository
+
+```bash
+git remote add origin https://github.com/Himani-s-Devadiga/linux-system-monitor.git
+git remote -v
+git push -u origin main
+
+---
+
+## ✅ Stage 1 Deliverables
+
+- Ubuntu WSL2 environment verified
+- Package manager updated
+- Python and Git verified
+- Project structure created
+- Virtual environment configured
+- `psutil` installed and validated
+- Initial Python monitoring script created
+- Git repository initialized
+- GitHub repository connected
+- First commit pushed successfully
+
+---
+
+## 🎯 Skills Demonstrated
+
+- Linux Commands
+- Package Management (APT)
+- File System Navigation
+- Python Virtual Environments
+- Dependency Management (`pip`)
+- Python Development
+- Git & GitHub Fundamentals
+- Project Organization
+- Script Validation and Compilation
+```
