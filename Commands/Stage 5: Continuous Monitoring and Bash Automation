@@ -1,0 +1,120 @@
+## Stage 5: Continuous Monitoring and Bash Automation
+
+### 1. Edit the monitoring program
+
+```bash id="h1c2z4"
+nano src/monitor.py
+```
+
+### 2. Inspect source code
+
+```bash id="j6w3k8"
+cat src/monitor.py
+head -n 8 src/monitor.py
+tail -n 25 src/monitor.py
+sed -n '88,100p' src/monitor.py
+grep -n "cpu_percent" src/monitor.py
+grep -n "cpu_processes" -A8 src/monitor.py
+```
+
+### 3. Validate Python syntax
+
+```bash id="x9v4m2"
+python -m py_compile src/monitor.py
+```
+
+### 4. Create the Bash scripts directory
+
+```bash id="k3n7p1"
+mkdir -p scripts
+```
+
+### 5. Create the automation script
+
+```bash id="w5q8r6"
+nano scripts/run_monitor.sh
+```
+
+### 6. Give the script executable permissions
+
+```bash id="b2f6t9"
+chmod +x scripts/run_monitor.sh
+```
+
+### 7. Validate and execute the script
+
+```bash id="m8d3y5"
+bash -n scripts/run_monitor.sh
+./scripts/run_monitor.sh
+```
+
+Press `Ctrl + C` to stop the monitoring application safely.
+
+### 8. Check cron service
+
+```bash id="p4j7s2"
+systemctl status cron
+```
+
+### 9. Inspect and edit cron jobs
+
+```bash id="r6k1v8"
+crontab -l
+crontab -e
+```
+
+### 10. Verify the temporary cron test
+
+```bash id="t9x3c5"
+sleep 65 && tail -n 5 reports/cron_test.log
+```
+
+### 11. Remove the temporary test file
+
+```bash id="f2m8q4"
+rm reports/cron_test.log
+```
+
+### 12. Review and commit automation changes
+
+```bash
+ls -l scripts/
+cat scripts/run_monitor.sh
+git status
+git diff --check
+git add src/monitor.py scripts/run_monitor.sh
+git commit -m "Add automated continuous system monitoring"
+git push origin main
+```
+
+---
+
+## ✅ Stage 5 Deliverables
+
+- Continuous system monitoring implemented
+- Monitoring cycle configured to run every 5 seconds
+- CPU, memory, and disk metrics monitored repeatedly
+- Top 5 memory-consuming and CPU-consuming processes displayed
+- Graceful shutdown implemented using `KeyboardInterrupt`
+- Bash automation script created (`scripts/run_monitor.sh`)
+- Executable permissions configured
+- Bash script syntax validated
+- Monitoring script executed successfully
+- Cron service status checked
+- Temporary cron scheduling test completed and cleaned up
+- Automation changes committed and pushed to GitHub
+
+---
+
+## 🎯 Stage 5 Skills Demonstrated
+
+- Bash Scripting
+- Linux Process Automation
+- Continuous Monitoring
+- Python Loops and Time-Based Execution
+- Graceful Shutdown and Signal Handling
+- File Permissions (`chmod`)
+- Shell Script Validation
+- Cron Job Management
+- Linux Service Management (`systemctl`)
+- Git Version Control
