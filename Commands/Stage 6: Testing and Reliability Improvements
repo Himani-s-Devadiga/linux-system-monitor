@@ -1,0 +1,112 @@
+## Stage 6: Testing and Reliability Improvements
+
+### 1. Inspect the monitoring source code
+
+```bash id="j3m8q2"
+sed -n '1,65p' src/monitor.py
+grep -n -A45 "def get_top_processes" src/monitor.py
+sed -n '60,115p' src/monitor.py
+```
+
+### 2. Create the test directory and test file
+
+```bash id="k5n2v7"
+mkdir -p tests
+nano tests/test_monitor.py
+```
+
+### 3. Run unit tests
+
+```bash id="p8r4x1"
+python -m unittest tests/test_monitor.py -v
+```
+
+### 4. Install and inspect pytest
+
+```bash id="w2c6m9"
+python -m pip show pytest
+python -m pip install pytest
+```
+
+### 5. Update project dependencies
+
+```bash id="a7f3q5"
+cat requirements.txt
+echo "pytest" >> requirements.txt
+cat requirements.txt
+```
+
+### 6. Execute automated tests
+
+```bash id="n4j9s2"
+python -m pytest -v
+```
+
+### 7. Inspect and update test cases
+
+```bash id="c6x1b8"
+cat tests/test_monitor.py
+head -n 8 tests/test_monitor.py
+tail -n 45 tests/test_monitor.py
+nano tests/test_monitor.py
+```
+
+### 8. Inspect process reliability implementation
+
+```bash id="y5k2d7"
+grep -n -A45 "def get_top_processes" src/monitor.py
+sed -n '64,92p' src/monitor.py
+grep -n "cpu_percent" src/monitor.py
+```
+
+### 9. Create pytest feature tests
+
+```bash id="q8m3v6"
+nano tests/test_pytest_features.py
+cat tests/test_pytest_features.py
+```
+
+### 10. Run the complete test suite
+
+```bash id="r1p7c4"
+python -m pytest -v
+```
+
+### 11. Compile all source and test files
+
+```bash id="f9w2k5"
+python -m compileall src tests
+```
+
+### 12. Check formatting and whitespace errors
+
+```bash id="d3n6x8"
+git diff --check
+```
+
+### 13. Review changed files
+
+```bash
+git status
+git diff src/monitor.py
+git diff requirements.txt
+ls -l tests/
+```
+
+### 14. Stage and commit testing improvements
+
+```bash
+git add requirements.txt src/monitor.py tests/
+git status
+git commit -m "Add automated tests and improve monitoring reliability"
+```
+
+### 15. Verify and push the commit
+
+```bash
+git log -1 --oneline
+git push origin main
+git status
+```
+
+**Final verified test result: 16 passed.**
