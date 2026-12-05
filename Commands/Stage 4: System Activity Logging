@@ -1,0 +1,86 @@
+## Stage 4: System Activity Logging
+
+### 1. Edit logging configuration
+
+```bash
+nano src/monitor.py
+```
+
+### 2. Execute the monitoring application
+
+```bash
+python src/monitor.py
+```
+
+### 3. Inspect generated logs
+
+```bash
+cat logs/system_monitor.log
+tail -n 6 logs/system_monitor.log
+tail -n 12 logs/system_monitor.log
+tail -n 20 logs/system_monitor.log
+```
+
+### 4. Inspect the logs directory
+
+```bash
+ls -lh logs/
+ls -ld logs
+```
+
+### 5. Test alert logging directly
+
+```bash
+python -c "from src.monitor import check_thresholds; check_thresholds({'cpu': 85, 'memory': 97, 'disk': 99})"
+```
+
+### 6. Validate the Python program
+
+```bash
+python -m py_compile src/monitor.py
+git diff --check
+```
+
+### 7. Ignore generated runtime logs
+
+```bash
+printf '\n# Runtime log files\nlogs/*.log\n' >> .gitignore
+```
+
+### 8. Review and commit changes
+
+```bash
+git status
+git diff -- src/monitor.py
+git add src/monitor.py .gitignore
+git commit -m "Add system monitoring logs"
+git push origin main
+```
+---
+
+## ✅ Stage 4 Deliverables
+
+- Python logging module integrated
+- Automatic log directory creation implemented
+- System CPU usage logged
+- Memory usage logged
+- Disk usage logged
+- NORMAL, WARNING, and CRITICAL alerts recorded in the log file
+- Timestamped log entries configured
+- Runtime log files excluded from Git using `.gitignore`
+- Log file generation and contents verified
+- Changes committed and pushed to GitHub
+
+---
+
+## 🎯 Stage 4 Skills Demonstrated
+
+- Python Logging Module
+- Log File Management
+- Timestamped Logging
+- Logging Levels (INFO)
+- Runtime Monitoring and Debugging
+- Linux File Inspection Commands
+- Git Ignore Configuration
+- Python Syntax Validation
+- Git Version Control
