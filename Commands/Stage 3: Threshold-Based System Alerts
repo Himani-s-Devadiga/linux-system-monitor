@@ -1,22 +1,64 @@
-Stage 3: Threshold-Based System Alerts
+## Stage 3: Threshold-Based System Alerts
 
-1. Edit the monitoring program
+### 1. Edit the monitoring program
+
+```bash
 nano src/monitor.py
 python -m py_compile src/monitor.py
+```
 
-2. Test warning and critical alerts
+### 2. Test warning and critical alerts
+
+```bash
 python -c "from src.monitor import check_thresholds; check_thresholds({'cpu': 85, 'memory': 97, 'disk': 92})"
+
 python -c "from src.monitor import check_thresholds; check_thresholds({'cpu': 96, 'memory': 85, 'disk': 99})"
+```
 
-3. Test threshold boundary conditions
+### 3. Test threshold boundary conditions
+
+```bash
 python -c "from src.monitor import check_thresholds; check_thresholds({'cpu': 80, 'memory': 95, 'disk': 90})"
+```
 
-4. Commit threshold-based alerts
+### 4. Commit threshold-based alerts
+
+```bash
 git status
 git add src/monitor.py
 git commit -m "Implement threshold-based system alerts"
 git push origin main
+```
 
-5. Synchronize with GitHub when required
+### 5. Synchronize with GitHub when required
+
+```bash
 git pull --rebase origin main
 git push origin main
+```
+
+## ✅ Stage 3 Deliverables
+
+- CPU usage thresholds configured
+- Memory usage thresholds configured
+- Disk usage thresholds configured
+- NORMAL, WARNING, and CRITICAL alert levels implemented
+- Threshold-checking function developed
+- Alert conditions tested with different metric values
+- Boundary conditions tested
+- Python syntax validated
+- Changes committed and pushed to GitHub
+
+---
+
+## 🎯 Stage 3 Skills Demonstrated
+
+- Conditional Statements in Python
+- Function Development
+- Threshold-Based Monitoring
+- Alert and Warning Mechanisms
+- Exception and Condition Handling
+- Testing Different Input Scenarios
+- Boundary Value Testing
+- Python Command-Line Testing
+- Git Version Control
